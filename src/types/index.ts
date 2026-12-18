@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Shared TypeScript interfaces for jarvis-ui.
+// Shared TypeScript interfaces for reposage-ui.
 // These mirror the Pydantic models in both backend repos.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// ── jarvis-parser types ───────────────────────────────────────────────────────
+// ── reposage-parser types ─────────────────────────────────────────────────────
 
 export type JobStatus = "pending" | "running" | "done" | "failed";
 export type StageStatus = "pending" | "running" | "done" | "failed";
@@ -60,7 +60,7 @@ export interface IndexResponse {
   status_url: string;
 }
 
-// ── Jarvis runtime types ──────────────────────────────────────────────────────
+// ── RepoSage runtime types ────────────────────────────────────────────────────
 
 export interface ChatRequest {
   query: string;
@@ -74,7 +74,7 @@ export interface ChatSessionResponse {
   stream_url: string;
 }
 
-// SSE event union — matches events emitted by the Jarvis SSE adapter
+// SSE event union — matches events emitted by the RepoSage SSE adapter
 export type SSEEventType = "thinking" | "tool" | "markdown" | "citation" | "done" | "error";
 
 export interface SSEThinkingEvent   { type: "thinking";  data: { message: string } }
@@ -115,7 +115,7 @@ export interface RetrievalRequest {
 
 // Health
 export interface HealthStatus {
-  jarvis: {
+  reposage: {
     status: string;
     neo4j: boolean;
     milvus: boolean;

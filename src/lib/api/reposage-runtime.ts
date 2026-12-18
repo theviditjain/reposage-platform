@@ -1,11 +1,14 @@
-﻿/**
- * API client for Jarvis Runtime (Port 8000).
+/**
+ * API client for RepoSage Runtime (Port 8000).
  * Used ONLY in Next.js API route handlers (server-side BFF).
  * Never import this in React components.
  */
 import type { ChatRequest, ChatSessionResponse } from "@/types";
 
-const BASE = process.env.JARVIS_API_URL ?? "http://localhost:8000";
+const BASE =
+  process.env.REPOSAGE_API_URL ??
+  process.env.JARVIS_API_URL ??
+  "http://localhost:8000";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
@@ -14,7 +17,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`jarvis-runtime ${path} → ${res.status}: ${body}`);
+    throw new Error(`reposage-runtime ${path} → ${res.status}: ${body}`);
   }
   return res.json() as Promise<T>;
 }

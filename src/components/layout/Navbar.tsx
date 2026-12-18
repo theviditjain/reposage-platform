@@ -41,7 +41,7 @@ export function Navbar() {
           textDecoration: "none",
         }}
       >
-        JARVIS
+        RepoSage
       </Link>
 
       {/* Links */}

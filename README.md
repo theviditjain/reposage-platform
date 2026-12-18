@@ -1,11 +1,11 @@
-# JARVIS UI
+# RepoSage UI
 
-> Frontend interface for the JARVIS AI Code Understanding Platform.
+> Frontend interface for the **RepoSage** AI Code Understanding Platform.
 > Built with **Next.js 16**, **Tailwind CSS**, and **TypeScript**.
 
-JARVIS UI connects to two backend services:
-- **Jarvis Runtime** (`port 8000`) — LangGraph AI agent for chat & retrieval
-- **jarvis-parser** (`port 8001`) — 6-stage code indexing pipeline
+RepoSage UI connects to two backend services:
+- **RepoSage Runtime** (`port 8000`) — LangGraph AI agent for chat & retrieval
+- **RepoSage Parser** (`port 8001`) — 6-stage code indexing pipeline
 
 All browser calls go through Next.js API route handlers (BFF pattern) —
 no CORS issues, no secrets exposed to the browser.
@@ -24,8 +24,8 @@ no CORS issues, no secrets exposed to the browser.
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/viditjain/jarvis-ui.git
-cd jarvis-ui
+git clone https://github.com/theviditjain/reposage-platform.git
+cd reposage-platform
 npm install
 ```
 
@@ -38,23 +38,23 @@ cp .env.local.example .env.local
 
 `.env.local` defaults:
 ```env
-JARVIS_API_URL=http://localhost:8000   # Jarvis Runtime
-PARSER_API_URL=http://localhost:8001   # jarvis-parser
+REPOSAGE_API_URL=http://localhost:8000   # RepoSage Runtime (JARVIS_API_URL also supported as fallback)
+PARSER_API_URL=http://localhost:8001     # RepoSage Parser
 ```
 
 ### 3. Start the backend services
 
-**Terminal 1 — Jarvis Runtime:**
+**Terminal 1 — RepoSage Runtime:**
 ```bash
-cd ../Jarvis
+cd ../RepoSage
 $env:PYTHONPATH = "src"          # PowerShell
 # export PYTHONPATH=src          # bash/zsh
 uvicorn app:app --port 8000 --reload
 ```
 
-**Terminal 2 — jarvis-parser API:**
+**Terminal 2 — RepoSage Parser API:**
 ```bash
-cd ../jarvis-parser
+cd ../reposage-parser
 uvicorn server:app --port 8001 --reload
 ```
 
@@ -71,10 +71,12 @@ npm run dev
 
 | Route | Description |
 |---|---|
-| `/` | Landing page with feature overview |
-| `/index` | Index a GitHub repo — triggers the 6-stage pipeline with live progress |
-| `/repos` | Browse all indexed repositories |
-| `/chat/[session_id]` | Chat with a codebase using SSE streaming |
+| `/` | Redirects to `/chat` |
+| `/login` | OAuth sign-in page (GitHub & Google) |
+| `/chat` | Chat with indexed codebases using SSE streaming (`/chat/[session_id]` for saved sessions) |
+| `/index` | Index GitHub repos — triggers the 6-stage pipeline with live progress |
+| `/repos` | Browse indexed repository clusters |
+| `/graph` | Interactive service dependency graph across indexed repositories |
 | `/health` | Live health status of both backends |
 
 ---
@@ -88,8 +90,8 @@ Browser (port 3000)
     ▼
 Next.js API Routes  ◄──── .env.local (backend URLs, server-side only)
     │
-    ├──► Jarvis Runtime  :8000  (chat, retrieval, health)
-    └──► jarvis-parser   :8001  (index, job status, repos)
+    ├──► RepoSage Runtime  :8000  (chat, retrieval, health)
+    └──► RepoSage Parser   :8001  (index, job status, repos, graph)
 ```
 
 React components never call ports 8000 or 8001 directly.
@@ -102,31 +104,39 @@ All backend integration is in `src/lib/api/` and `src/app/api/`.
 ```
 src/
 ├── app/
-│   ├── api/                  # BFF proxy routes (server-side only)
-│   │   ├── chat/             # POST + GET SSE stream
-│   │   ├── index/            # POST start job, GET list jobs
-│   │   │   └── status/[job_id]/
-│   │   ├── repos/            # GET list, DELETE by id
-│   │   └── health/           # Aggregated health from both backends
-│   ├── index/page.tsx        # Repo indexer UI
-│   ├── repos/page.tsx        # Indexed repos list
-│   ├── chat/[session_id]/    # Streaming chat interface
-│   └── health/page.tsx       # System status dashboard
+│   ├── (app)/
+│   │   ├── chat/                 # Streaming chat interface (+ [session_id]/)
+│   │   ├── graph/page.tsx        # Service dependency graph
+│   │   ├── health/page.tsx       # System status dashboard
+│   │   ├── index/page.tsx        # Repo indexer UI
+│   │   └── repos/page.tsx        # Indexed repos list
+│   ├── api/                      # BFF proxy routes (server-side only)
+│   │   ├── auth/[...nextauth]/   # NextAuth OAuth route handler
+│   │   ├── chat/                 # POST + GET SSE stream
+│   │   ├── github/repos/         # GET authenticated user's GitHub repos
+│   │   ├── health/               # Aggregated health from both backends
+│   │   ├── index/                # POST start job, GET list jobs + status/[job_id]
+│   │   ├── parser/repos/graph/   # GET service dependency graph
+│   │   └── repos/                # GET list, DELETE by id
+│   └── login/page.tsx            # OAuth sign-in page
 │
 ├── components/
-│   ├── layout/Navbar.tsx
-│   ├── indexer/              # RepoIndexForm, PipelineProgress
-│   └── chat/                 # ChatMessage, ChatInput
+│   ├── RepoGraph.tsx             # React Flow dependency graph
+│   ├── layout/                   # AppSidebar, ConditionalNavbar, Navbar
+│   ├── indexer/                  # PipelineProgress
+│   └── chat/                     # ChatMessage, ChatInput
 │
 ├── lib/
 │   ├── api/
-│   │   ├── jarvis-parser.ts  # All calls to jarvis-parser :8001
-│   │   ├── jarvis-runtime.ts # All calls to Jarvis :8000
-│   │   └── errors.ts         # Centralized error handler
-│   └── sse/useSSEStream.ts   # EventSource hook for chat streaming
+│   │   ├── reposage-parser.ts    # All calls to RepoSage Parser :8001
+│   │   ├── reposage-runtime.ts   # All calls to RepoSage Runtime :8000
+│   │   └── errors.ts             # Centralized error handler
+│   ├── authSession.ts            # Session types & local storage helper
+│   ├── chatCache.ts              # Local chat session cache
+│   └── sse/useSSEStream.ts       # EventSource hook for chat streaming
 │
-├── store/chatStore.ts        # Zustand global state
-└── types/index.ts            # TypeScript interfaces (mirrors Pydantic models)
+├── store/chatStore.ts            # Zustand global state
+└── types/index.ts                # TypeScript interfaces (mirrors Pydantic models)
 ```
 
 ---
@@ -141,8 +151,8 @@ npm run types
 ```
 
 This fetches `/openapi.json` from both FastAPI servers and generates:
-- `src/types/jarvis-runtime.gen.ts`
-- `src/types/jarvis-parser.gen.ts`
+- `src/types/reposage-runtime.gen.ts`
+- `src/types/reposage-parser.gen.ts`
 
 ---
 
@@ -150,9 +160,9 @@ This fetches `/openapi.json` from both FastAPI servers and generates:
 
 | Repo | Role |
 |---|---|
-| [Jarvis](https://github.com/viditjain/jarvis) | LangGraph AI runtime (FastAPI, Neo4j, Milvus, OpenAI) |
-| [jarvis-parser](https://github.com/viditjain/jarvis-parser) | 6-stage code indexing pipeline (FastAPI + CLI) |
-| **jarvis-ui** | This repo — Next.js frontend |
+| [RepoSage Runtime](https://github.com/viditjain/jarvis) | LangGraph AI runtime (FastAPI, Neo4j, Milvus, OpenAI) |
+| [RepoSage Parser](https://github.com/viditjain/jarvis-parser) | 6-stage code indexing pipeline (FastAPI + CLI) |
+| **reposage-platform** | This repo — Next.js frontend |
 
 ---
 
@@ -163,5 +173,7 @@ This fetches `/openapi.json` from both FastAPI servers and generates:
 | Framework | Next.js 16 (App Router) |
 | Styling | Tailwind CSS v4 |
 | State | Zustand |
+| Auth | NextAuth v5 (GitHub & Google OAuth) |
+| Graph Visualization | React Flow (`@xyflow/react`) |
 | SSE Streaming | Native `EventSource` via custom hook |
 | Type Safety | TypeScript strict mode + auto-generated OpenAPI types |

@@ -1,9 +1,9 @@
-﻿import { NextRequest } from "next/server";
-import { runtimeClient } from "@/lib/api/jarvis-runtime";
+import { NextRequest } from "next/server";
+import { runtimeClient } from "@/lib/api/reposage-runtime";
 
 /**
  * GET /api/chat/[session_id]
- * Proxies the SSE stream from Jarvis runtime to the browser.
+ * Proxies the SSE stream from RepoSage runtime to the browser.
  * This keeps the backend URL hidden from the client.
  */
 export async function GET(

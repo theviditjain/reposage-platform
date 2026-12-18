@@ -15,7 +15,7 @@ export interface UserSession {
   loggedInAt: number;
 }
 
-const KEY = "jarvis:session";
+const KEY = "reposage:session";
 
 export const authSession = {
   get(): UserSession | null {

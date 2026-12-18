@@ -103,7 +103,7 @@ export default function IndexPage() {
       <div style={{ marginBottom: 28 }}>
         <h1>Index Repositories</h1>
         <p style={{ marginTop: 6, fontSize: 13, color: "var(--text-muted)", lineHeight: 1.6 }}>
-          Provide multiple GitHub URLs or select from your GitHub account. JARVIS will clone, parse, build a knowledge graph,
+          Provide multiple GitHub URLs or select from your GitHub account. RepoSage will clone, parse, build a knowledge graph,
           and make them available for AI-powered queries.
         </p>
       </div>

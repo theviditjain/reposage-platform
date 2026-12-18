@@ -75,10 +75,10 @@ export default function LoginPage() {
             display: "flex", alignItems: "center", justifyContent: "center",
             margin: "0 auto 18px",
           }}>
-            <span style={{ color: "var(--accent)", fontWeight: 700, fontSize: 20, fontFamily: "var(--font-lora), serif" }}>J</span>
+            <span style={{ color: "var(--accent)", fontWeight: 700, fontSize: 20, fontFamily: "var(--font-lora), serif" }}>R</span>
           </div>
           <h1 style={{ fontSize: 22, fontWeight: 500, color: "var(--text-primary)", marginBottom: 8 }}>
-            Sign in to JARVIS
+            Sign in to RepoSage
           </h1>
           <p style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.6 }}>
             Your session ends automatically when you close the tab.

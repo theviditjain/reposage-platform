@@ -90,15 +90,15 @@ export default function HealthPage() {
         {/* Runtime */}
         <div className="card" style={{ padding: "16px 18px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-            <Dot ok={!!health?.jarvis} />
-            <h2 style={{ color: "var(--text-primary)" }}>Jarvis Runtime</h2>
+            <Dot ok={!!health?.reposage} />
+            <h2 style={{ color: "var(--text-primary)" }}>RepoSage Runtime</h2>
             <code style={{ marginLeft: "auto", fontSize: 11, color: "var(--text-faint)" }}>:8000</code>
           </div>
-          {health?.jarvis ? (
+          {health?.reposage ? (
             <div style={{ paddingLeft: 16, borderLeft: "1px solid var(--border)" }}>
-              <Row label="Neo4j"  ok={health.jarvis.neo4j}  />
-              <Row label="Milvus" ok={health.jarvis.milvus} />
-              <Row label="OpenAI" ok={health.jarvis.openai} />
+              <Row label="Neo4j"  ok={health.reposage.neo4j}  />
+              <Row label="Milvus" ok={health.reposage.milvus} />
+              <Row label="OpenAI" ok={health.reposage.openai} />
             </div>
           ) : (
             <p style={{ fontSize: 13, color: "var(--red)", paddingLeft: 16 }}>Unreachable</p>

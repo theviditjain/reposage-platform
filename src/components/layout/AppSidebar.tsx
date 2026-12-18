@@ -86,10 +86,10 @@ export function AppSidebar() {
           display: "flex", alignItems: "center", justifyContent: "center",
           color: "var(--accent)", fontWeight: 700, fontSize: 13, flexShrink: 0,
         }}>
-          J
+          R
         </div>
         <span style={{ fontWeight: 600, fontSize: 14, color: "var(--text-primary)", letterSpacing: "0.02em" }}>
-          JARVIS
+          RepoSage
         </span>
       </div>
 

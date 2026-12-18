@@ -1,5 +1,5 @@
 /**
- * API client for jarvis-parser (Port 8001).
+ * API client for reposage-parser (Port 8001).
  * Used ONLY in Next.js API route handlers (server-side BFF).
  * Never import this in React components.
  */
@@ -18,7 +18,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`jarvis-parser ${path} → ${res.status}: ${body}`);
+    throw new Error(`reposage-parser ${path} → ${res.status}: ${body}`);
   }
   return res.json() as Promise<T>;
 }

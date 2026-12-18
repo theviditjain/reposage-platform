@@ -1,7 +1,7 @@
 /**
  * Browser-cache layer for chat sessions.
- * All data lives in localStorage under the key "jarvis:sessions".
- * When jarvis-persistence (Cosmos DB) is ready, writes will also
+ * All data lives in localStorage under the key "reposage:sessions".
+ * When reposage-persistence (Cosmos DB) is ready, writes will also
  * be forwarded to that API and this becomes a read-through cache.
  */
 
@@ -24,7 +24,7 @@ export interface ChatSession {
   updatedAt: number;
 }
 
-const KEY = "jarvis:sessions";
+const KEY = "reposage:sessions";
 
 function load(): ChatSession[] {
   if (typeof window === "undefined") return [];

@@ -1,9 +1,9 @@
-import { parserClient } from "@/lib/api/jarvis-parser";
+import { parserClient } from "@/lib/api/reposage-parser";
 import { NextResponse } from "next/server";
 
 /**
  * GET /api/parser/repos/graph
- * BFF proxy — forwards to jarvis-parser GET /api/repos/graph
+ * BFF proxy — forwards to reposage-parser GET /api/repos/graph
  */
 export async function GET() {
   try {

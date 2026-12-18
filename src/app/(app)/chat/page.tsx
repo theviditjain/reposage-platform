@@ -140,7 +140,7 @@ function Bubble({ msg }: { msg: StoredMessage }) {
           flexShrink: 0, marginRight: 10, marginTop: 2,
           color: "var(--accent)", fontSize: 11, fontWeight: 700,
         }}>
-          J
+          R
         </div>
       )}
 
@@ -350,10 +350,10 @@ function Welcome({ user, allRepos }: { user: { name?: string | null } | null; al
         display: "flex", alignItems: "center", justifyContent: "center",
         color: "var(--accent)", fontWeight: 700, fontSize: 20, marginBottom: 18,
       }}>
-        J
+        R
       </div>
       <h1 style={{ fontSize: 22, fontWeight: 500, color: "var(--text-primary)", marginBottom: 8 }}>
-        {user ? `Welcome, ${(user.name ?? "").split(" ")[0] || "there"}` : "Welcome to JARVIS"}
+        {user ? `Welcome, ${(user.name ?? "").split(" ")[0] || "there"}` : "Welcome to RepoSage"}
       </h1>
       <p style={{ fontSize: 13, color: "var(--text-muted)", textAlign: "center", maxWidth: 380, lineHeight: 1.65, marginBottom: 24 }}>
         Ask anything about your indexed codebase. Connect services below to start.

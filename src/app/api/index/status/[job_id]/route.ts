@@ -1,5 +1,5 @@
-﻿import { NextRequest, NextResponse } from "next/server";
-import { parserClient } from "@/lib/api/jarvis-parser";
+import { NextRequest, NextResponse } from "next/server";
+import { parserClient } from "@/lib/api/reposage-parser";
 
 export async function GET(
   _req: NextRequest,

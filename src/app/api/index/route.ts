@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parserClient } from "@/lib/api/jarvis-parser";
+import { parserClient } from "@/lib/api/reposage-parser";
 import { apiError } from "@/lib/api/errors";
 
 import { auth } from "@/auth";

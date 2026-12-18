@@ -14,7 +14,7 @@ const lora = Lora({
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "JARVIS",
+  title: "RepoSage",
   description: "AI reasoning engine for indexed code repositories.",
 };
 
